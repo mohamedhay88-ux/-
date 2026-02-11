@@ -1,0 +1,16 @@
+import Sidebar from './Sidebar';
+import Player from './Player';
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-screen bg-black overflow-hidden">
+      <Sidebar />
+      <div className="flex-1 flex flex-col relative bg-gradient-to-b from-zinc-800 to-black overflow-hidden rounded-lg m-2 ml-0">
+          <main className="flex-1 overflow-y-auto p-8 pb-24">
+            {children}
+          </main>
+          <Player />
+      </div>
+    </div>
+  );
+}
