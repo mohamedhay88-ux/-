@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, SkipBack, SkipForward, Volume2 } from 'lucide-react';
-import { usePlayerStore } from '@/store/usePlayerStore';
+import { useStore } from '@/store/useStore';
 import { getAudioUrl } from '@/services/api';
 
 const formatTime = (time: number) => {
@@ -24,7 +24,7 @@ export default function Player() {
     prev,
     volume,
     setVolume
-  } = usePlayerStore();
+  } = useStore();
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState(0);

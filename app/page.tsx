@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react';
 import ReciterCard from '@/components/reciter/ReciterCard';
 import { getReciters } from '@/services/api';
 import { Reciter } from '@/types';
-import { usePlayerStore } from '@/store/usePlayerStore';
+import { useStore } from '@/store/useStore';
 
 export default function Home() {
   const [reciters, setReciters] = useState<Reciter[]>([]);
-  const { searchTerm } = usePlayerStore();
+  const { searchTerm } = useStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
