@@ -1,7 +1,7 @@
 import Sidebar from './Sidebar';
-import Player from './Player';
+import Player from '@/components/player/Player';
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen bg-black overflow-hidden">
       <Sidebar />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import ReciterCard from '@/components/ReciterCard';
+import ReciterCard from '@/components/reciter/ReciterCard';
 import { getReciters } from '@/services/api';
 import { Reciter } from '@/types';
 import { usePlayerStore } from '@/store/usePlayerStore';
