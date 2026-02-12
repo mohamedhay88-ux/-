@@ -8,11 +8,18 @@ export async function GET() {
             'Accept': 'application/json'
         }
     });
-    if (!res.ok) throw new Error('Failed to fetch suwar');
+
+    if (!res.ok) {
+        console.error(`External API Error: Status ${res.status} - ${res.statusText}`);
+        const text = await res.text();
+        console.error(`External API Body: ${text}`);
+        throw new Error(`Failed to fetch suwar: ${res.status}`);
+    }
+
     const data = await res.json();
     return NextResponse.json(data);
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 });
+    console.error('API Route Error:', error);
+    return NextResponse.json({ error: 'Failed to fetch data', details: String(error) }, { status: 500 });
   }
 }
