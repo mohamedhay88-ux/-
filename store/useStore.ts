@@ -1,7 +1,12 @@
 import { create } from 'zustand';
 import { Reciter, Surah } from '../types';
 
-interface PlayerState {
+interface AppState {
+  // Splash Screen
+  showSplash: boolean;
+  hideSplash: () => void;
+
+  // Player
   isPlaying: boolean;
   currentSurah: Surah | null;
   currentReciter: Reciter | null;
@@ -19,7 +24,12 @@ interface PlayerState {
   setSearchTerm: (term: string) => void;
 }
 
-export const usePlayerStore = create<PlayerState>((set, get) => ({
+export const useStore = create<AppState>((set, get) => ({
+  // Splash Screen
+  showSplash: true,
+  hideSplash: () => set({ showSplash: false }),
+
+  // Player
   isPlaying: false,
   currentSurah: null,
   currentReciter: null,

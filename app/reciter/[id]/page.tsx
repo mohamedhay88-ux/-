@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { getReciters, getSuwar } from '@/services/api';
 import { Reciter, Surah } from '@/types';
-import { usePlayerStore } from '@/store/usePlayerStore';
+import { useStore } from '@/store/useStore';
 import { Play, Pause } from 'lucide-react';
 
 export default function ReciterPage() {
@@ -15,7 +15,7 @@ export default function ReciterPage() {
   const [allSuwar, setAllSuwar] = useState<Surah[]>([]);
   const [selectedMoshafIndex, setSelectedMoshafIndex] = useState(0);
   const [loading, setLoading] = useState(true);
-  const { play, pause, currentSurah, isPlaying, currentReciter } = usePlayerStore();
+  const { play, pause, currentSurah, isPlaying, currentReciter } = useStore();
 
   useEffect(() => {
     const fetchData = async () => {

@@ -1,12 +1,15 @@
-import axios from 'axios';
 import { Reciter, Surah } from '../types';
 
-const API_BASE = 'https://www.mp3quran.net/api/v3';
+const API_BASE = '/api';
 
 export const getReciters = async (): Promise<Reciter[]> => {
   try {
-    const response = await axios.get(`${API_BASE}/reciters?language=ar`);
-    return response.data.reciters;
+    const response = await fetch(`${API_BASE}/reciters`);
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+    return data.reciters;
   } catch (error) {
     console.error('Error fetching reciters:', error);
     return [];
@@ -15,8 +18,12 @@ export const getReciters = async (): Promise<Reciter[]> => {
 
 export const getSuwar = async (): Promise<Surah[]> => {
   try {
-    const response = await axios.get(`${API_BASE}/suwar?language=ar`);
-    return response.data.suwar;
+    const response = await fetch(`${API_BASE}/suwar`);
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+    return data.suwar;
   } catch (error) {
     console.error('Error fetching suwar:', error);
     return [];

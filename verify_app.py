@@ -6,8 +6,15 @@ def run(playwright):
     context = browser.new_context(viewport={'width': 1280, 'height': 800})
     page = context.new_page()
 
+    page.on("console", lambda msg: print(f"PAGE LOG: {msg.text}"))
+    page.on("pageerror", lambda exc: print(f"PAGE ERROR: {exc}"))
+
     print("Navigating to Home...")
     page.goto("http://localhost:3000")
+
+    # Wait for splash screen (4.2s)
+    print("Waiting for splash screen...")
+    time.sleep(5)
 
     # Wait for reciters to load
     try:

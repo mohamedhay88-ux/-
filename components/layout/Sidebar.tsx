@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { Home, Search, Library } from 'lucide-react';
-import { usePlayerStore } from '@/store/usePlayerStore';
+import { useStore } from '@/store/useStore';
 
 export default function Sidebar() {
-  const { setSearchTerm, searchTerm } = usePlayerStore();
+  const { setSearchTerm, searchTerm } = useStore();
 
   return (
     <div className="w-64 bg-black h-full flex flex-col p-6 space-y-6">
